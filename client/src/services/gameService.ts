@@ -1,45 +1,48 @@
 import { IRollResponse } from '../types/gameTypes';
-import $ from 'jquery';
 
 export class GameService {
+    private readonly baseUrl: string;
 
-    private readonly baseUrl: string = 'http://localhost:8000';
-    
-    
     constructor(baseUrl: string = 'http://localhost:8000') {
         this.baseUrl = baseUrl;
     }
-    
-    public gameData: IRollResponse = {
+
+    private gameData: IRollResponse = {
         credits: 0,
-        result: []
+        result: [],
     };
-    
-    async updateGamesCredits(credits: number) {
+
+    public getCredits(): number {
+        return this.gameData.credits;
+    }
+
+    public updateCredits(credits: number): void {
         this.gameData.credits = credits;
     }
 
-    async gameRequest(endpoint: string, method: string = 'GET', dataType: string = 'json', data: any = null): Promise<IRollResponse> {
-
+    public async apiRequest<T>(endpoint: string, method: string = 'GET', data: unknown = null): Promise<T> {
         const url = `${this.baseUrl}${endpoint}`;
+        const options: RequestInit = {
+            method,
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            credentials: 'include',
+        };
 
-        return new Promise((resolve, reject) => {
-            $.ajax({
-                url,
-                method,
-                dataType,
-                data: data && method !== 'GET' ? JSON.stringify(data) : null,
-                xhrFields: {
-                    withCredentials: true
-                },
-                success: (data) => {
-                    resolve(data);
-                },
-                error: (jqXHR, textStatus, errorThrown) => {
-                    reject(new Error(`Reset failed: ${textStatus}, ${errorThrown}`));
-                }
-            });
-        });
+        if (data && method !== 'GET') {
+            options.body = JSON.stringify(data);
+        }
 
+        try {
+            const response = await fetch(url, options);
+            if (!response.ok) {
+                throw new Error(`API request failed: ${response.statusText}`);
+            }
+            return response.json() as Promise<T>;
+        } catch (error) {
+            console.error('API request error:', error);
+            throw error;
+        }
     }
 }

@@ -90,7 +90,7 @@ button:disabled {
     margin: 20px 0;
 }
 
-.slotTable td {
+#slots td {
     border: 5px dashed var(--gameGold);
     width: 70px;
     height: 70px;
@@ -103,10 +103,8 @@ button:disabled {
     margin: 0 5px;
     
 }
-#slots td{
-    &.win{
+#slots td.win{
     border: 5px dashed var(--gameWin);        
-}
 }
 
 .actionButtons {
