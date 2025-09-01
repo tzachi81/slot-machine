@@ -26,8 +26,8 @@ export class GameService {
             method,
             headers: {
                 'Content-Type': 'application/json',
+                'Access-Control-Allow-Origin': '*',                
             },
-            credentials: 'include',
         };
 
         if (data && method !== 'GET') {

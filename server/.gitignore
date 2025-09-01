@@ -1,10 +1,10 @@
-# Ignore the .env file
+# dotenv environment variable files
 .env
+.env.*
 
-# Ignore the vendor directory
-/vendor/
+# build / generate output
+dist
 
-# Other common ignores
-*.log
-*.tmp
-.DS_Store
+# Dependency directories
+node_modules/
+vendor/
